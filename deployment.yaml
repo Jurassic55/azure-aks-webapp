@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: azure-web
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: azure-web
+
+  template:
+    metadata:
+      labels:
+        app: azure-web
+
+    spec:
+      containers:
+      - name: azure-web
+
+        image: devopsprojectacr123.azurecr.io/azure-web:v1
+
+        ports:
+        - containerPort: 80
+
